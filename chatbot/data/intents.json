@@ -1,0 +1,213 @@
+{
+  "fallback": [
+    "Je n'ai pas compris ta question.",
+    "Hmm, ça dépasse mes connaissances actuelles.",
+    "Peux-tu reformuler ? Je connais surtout Python et le génie logiciel."
+  ],
+  "intents": [
+    {
+      "tag": "greeting",
+      "description": "Salutations",
+      "patterns": ["bonjour", "salut", "salam", "hello", "hi", "hey", "bonsoir", "coucou"],
+      "responses": [
+        "Salut ! Je suis PyBot, pose-moi une question sur Python ou le génie logiciel.",
+        "Bonjour ! Comment puis-je t'aider aujourd'hui ?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "description": "Au revoir",
+      "patterns": ["au revoir", "bye", "a bientot", "adieu", "ciao", "goodbye", "bonne journee"],
+      "responses": ["À bientôt, bon code !", "Au revoir, bonne chance pour ton projet !"]
+    },
+    {
+      "tag": "thanks",
+      "description": "Remerciements",
+      "patterns": ["merci", "merci beaucoup", "thanks", "thank you", "chokran", "super merci"],
+      "responses": ["Avec plaisir !", "De rien, n'hésite pas si tu as d'autres questions."]
+    },
+    {
+      "tag": "identity",
+      "description": "Qui est PyBot",
+      "patterns": ["qui es tu", "tu es qui", "comment tu t'appelles", "who are you", "ton nom", "presente toi"],
+      "responses": ["Je suis PyBot, un chatbot en Python pur, à base d'intents et de similarité TF-IDF."]
+    },
+    {
+      "tag": "capabilities",
+      "description": "Ce que sait faire PyBot",
+      "patterns": ["aide", "help", "que sais tu faire", "tu peux faire quoi", "what can you do", "quels sujets"],
+      "responses": ["Je réponds sur Python, le génie logiciel, Git, les tests et l'UML. Tape /topics pour la liste."]
+    },
+    {
+      "tag": "python_what",
+      "description": "Qu'est-ce que Python",
+      "patterns": ["c'est quoi python", "what is python", "definition de python", "presentation du langage python", "pourquoi python"],
+      "responses": ["Python est un langage interprété, de haut niveau et multi-paradigme, réputé pour sa syntaxe lisible. Il est très utilisé en web, data science, IA et automatisation."]
+    },
+    {
+      "tag": "variables_types",
+      "description": "Variables et types",
+      "patterns": ["variable python", "types de donnees", "types de base", "int float str bool", "typage dynamique", "data types"],
+      "responses": ["Python est à typage dynamique : x = 5 crée un int, x = 'a' un str. Types de base : int, float, str, bool, list, tuple, dict, set. Utilise type(x) pour inspecter et les annotations (x: int = 5) pour documenter."]
+    },
+    {
+      "tag": "list_vs_tuple",
+      "description": "Liste vs tuple",
+      "patterns": ["difference liste tuple", "list vs tuple", "list tuple difference", "liste mutable", "tuple immutable"],
+      "responses": ["Une liste [] est mutable (on peut modifier, ajouter, supprimer) ; un tuple () est immuable, donc hachable et utilisable comme clé de dictionnaire. Utilise le tuple pour des données fixes."]
+    },
+    {
+      "tag": "dict",
+      "description": "Dictionnaires",
+      "patterns": ["dictionnaire python", "dict python", "cle valeur", "key value", "comment utiliser un dictionnaire", "parcourir dictionnaire"],
+      "responses": ["Un dict associe clés et valeurs : d = {'a': 1}. d['b'] = 2 ajoute, d.get('z', 0) évite KeyError, for k, v in d.items() parcourt. Depuis Python 3.7, l'ordre d'insertion est conservé."]
+    },
+    {
+      "tag": "loops",
+      "description": "Boucles for et while",
+      "patterns": ["boucle for", "boucle while", "for loop", "while loop", "iterer sur une liste", "range python", "enumerate"],
+      "responses": ["for x in liste: parcourt un itérable ; range(n) génère 0..n-1 ; enumerate(liste) donne (indice, valeur) ; while cond: boucle tant que la condition est vraie. break sort, continue passe à l'itération suivante."]
+    },
+    {
+      "tag": "functions",
+      "description": "Fonctions",
+      "patterns": ["fonction python", "definir une fonction", "def python", "arguments par defaut", "args kwargs", "return python", "function"],
+      "responses": ["def addition(a, b=0): return a + b. *args collecte les arguments positionnels, **kwargs les nommés. Ajoute une docstring et des annotations de type pour documenter."]
+    },
+    {
+      "tag": "lambda",
+      "description": "Lambda, map et filter",
+      "patterns": ["lambda python", "fonction anonyme", "map filter", "lambda function", "fonction lambda"],
+      "responses": ["lambda x: x * 2 est une fonction anonyme d'une seule expression. Exemple : sorted(mots, key=lambda m: len(m)). Pour le reste, préfère une compréhension de liste à map/filter."]
+    },
+    {
+      "tag": "list_comprehension",
+      "description": "Compréhensions de liste",
+      "patterns": ["comprehension de liste", "list comprehension", "creer une liste en une ligne", "comprehension dict", "generator expression"],
+      "responses": ["[x*x for x in range(10) if x % 2 == 0] construit une liste en une ligne. Même syntaxe pour dict {k: v for ...} et set {x for ...} ; avec () on obtient un générateur paresseux."]
+    },
+    {
+      "tag": "classes",
+      "description": "Classes et objets (POO)",
+      "patterns": ["classe python", "programmation orientee objet", "poo python", "class python", "init self", "creer un objet", "object oriented"],
+      "responses": ["class Chien:\n    def __init__(self, nom):\n        self.nom = nom\n    def aboyer(self):\n        return f'{self.nom} dit Wouf'\nOn instancie avec Chien('Rex'). self représente l'instance courante."]
+    },
+    {
+      "tag": "inheritance",
+      "description": "Héritage et polymorphisme",
+      "patterns": ["heritage python", "inheritance", "super python", "classe mere classe fille", "polymorphisme", "heritage multiple"],
+      "responses": ["class Fille(Mere): hérite des attributs et méthodes de Mere. super().__init__(...) appelle le constructeur parent. Redéfinir une méthode permet le polymorphisme. Préfère la composition quand la relation n'est pas « est un »."]
+    },
+    {
+      "tag": "exceptions",
+      "description": "Gestion des exceptions",
+      "patterns": ["exception python", "try except", "gerer les erreurs", "raise python", "finally", "error handling", "lever une exception"],
+      "responses": ["try:\n    x = int(saisie)\nexcept ValueError:\n    x = 0\nelse:\n    ...\nfinally:\n    ...\nraise ValueError('msg') lève une exception. Attrape des exceptions précises, jamais un except: nu."]
+    },
+    {
+      "tag": "files",
+      "description": "Lecture et écriture de fichiers",
+      "patterns": ["lire un fichier", "ecrire dans un fichier", "open python", "with open", "read file", "fichier texte", "pathlib"],
+      "responses": ["with open('f.txt', encoding='utf-8') as f:\n    contenu = f.read()\nLe bloc with ferme le fichier automatiquement. Modes : 'r' lecture, 'w' écriture (écrase), 'a' ajout. pathlib.Path('f.txt').read_text() est plus concis."]
+    },
+    {
+      "tag": "modules_pip",
+      "description": "Modules, pip et environnements virtuels",
+      "patterns": ["import python", "module python", "installer une librairie", "pip install", "environnement virtuel", "venv", "package python"],
+      "responses": ["import math charge un module. Installe des paquets avec pip install requests. Isole chaque projet : python -m venv .venv puis source .venv/bin/activate (Windows : .venv\\Scripts\\activate). pip freeze > requirements.txt fige les versions."]
+    },
+    {
+      "tag": "decorators",
+      "description": "Décorateurs",
+      "patterns": ["decorateur python", "decorator", "c'est quoi un decorateur", "arobase python", "functools wraps"],
+      "responses": ["Un décorateur est une fonction qui prend une fonction et en retourne une enrichie :\ndef log(f):\n    def wrapper(*a, **k):\n        print('appel', f.__name__)\n        return f(*a, **k)\n    return wrapper\nOn l'applique avec @log. Ajoute @functools.wraps(f) pour garder le nom."]
+    },
+    {
+      "tag": "generators",
+      "description": "Générateurs et yield",
+      "patterns": ["generateur python", "yield", "generator", "iterateur", "iterator python"],
+      "responses": ["Une fonction avec yield devient un générateur : elle produit les valeurs une à une, sans tout charger en mémoire. def compter(n):\n    for i in range(n):\n        yield i"]
+    },
+    {
+      "tag": "gil_threads",
+      "description": "Threads, GIL et asyncio",
+      "patterns": ["gil python", "threading python", "multiprocessing", "asyncio", "programmation asynchrone", "concurrence python", "async await"],
+      "responses": ["Le GIL empêche deux threads de s'exécuter en parallèle dans CPython. Threads/asyncio : tâches I/O (réseau, fichiers). multiprocessing : calcul intensif sur plusieurs cœurs. async/await écrit du code concurrent sur un seul thread."]
+    },
+    {
+      "tag": "se_definition",
+      "description": "Qu'est-ce que le génie logiciel",
+      "patterns": ["c'est quoi le genie logiciel", "software engineering", "definition genie logiciel", "genie logiciel", "pourquoi le genie logiciel"],
+      "responses": ["Le génie logiciel est la discipline qui applique des méthodes d'ingénierie à toute la vie d'un logiciel : analyse des besoins, conception, développement, tests, déploiement et maintenance, avec maîtrise des coûts, délais et de la qualité."]
+    },
+    {
+      "tag": "sdlc",
+      "description": "Cycle de vie logiciel (cascade, V, itératif)",
+      "patterns": ["cycle de vie logiciel", "sdlc", "modele en cascade", "waterfall", "modele en v", "phases d'un projet logiciel", "cycle en v"],
+      "responses": ["Phases : recueil des besoins → analyse → conception → implémentation → tests → déploiement → maintenance. Cascade : phases séquentielles. Modèle en V : chaque phase de conception a sa phase de test. Itératif/agile : on livre par petits incréments."]
+    },
+    {
+      "tag": "agile_scrum",
+      "description": "Agile et Scrum",
+      "patterns": ["agile", "scrum", "methode agile", "sprint", "product owner", "backlog", "kanban", "daily meeting"],
+      "responses": ["Agile : livraison itérative et adaptation au changement. Scrum : sprints de 1 à 4 semaines, rôles Product Owner / Scrum Master / équipe, artefacts Product Backlog et Sprint Backlog, cérémonies : planning, daily, review, rétrospective."]
+    },
+    {
+      "tag": "uml",
+      "description": "UML et diagrammes",
+      "patterns": ["uml", "diagramme de classes", "diagramme de cas d'utilisation", "diagramme de sequence", "use case", "modelisation uml"],
+      "responses": ["UML est un langage de modélisation visuel. Cas d'utilisation : acteurs et fonctionnalités. Classes : structure statique (attributs, méthodes, relations). Séquence : échanges de messages dans le temps. Activité/états : comportements."]
+    },
+    {
+      "tag": "design_patterns",
+      "description": "Design patterns",
+      "patterns": ["design pattern", "patron de conception", "singleton", "factory", "observer", "strategy pattern", "patterns gof"],
+      "responses": ["Les design patterns sont des solutions types à des problèmes de conception récurrents. Création : Singleton, Factory. Structure : Adapter, Decorator. Comportement : Observer, Strategy. Utilise-les quand le problème correspond, pas par défaut."]
+    },
+    {
+      "tag": "solid",
+      "description": "Principes SOLID",
+      "patterns": ["solid", "principes solid", "single responsibility", "open closed", "liskov", "inversion de dependance", "bonnes pratiques de conception"],
+      "responses": ["SOLID : S = une classe, une responsabilité ; O = ouvert à l'extension, fermé à la modification ; L = les sous-classes doivent pouvoir remplacer leur parent ; I = interfaces petites et spécifiques ; D = dépendre d'abstractions, pas d'implémentations."]
+    },
+    {
+      "tag": "testing",
+      "description": "Tests logiciels",
+      "patterns": ["test unitaire", "unittest", "pytest", "tests logiciels", "test d'integration", "tdd", "couverture de code", "unit test"],
+      "responses": ["Pyramide des tests : beaucoup de tests unitaires (une fonction isolée), moins d'intégration, peu de bout-en-bout. En Python : unittest (stdlib) ou pytest (def test_x(): assert f(2) == 4). TDD : écrire le test avant le code. Mesure la couverture avec coverage.py."]
+    },
+    {
+      "tag": "git",
+      "description": "Git et gestion de versions",
+      "patterns": ["git", "github", "commit git", "branche git", "merge", "pull request", "gestion de versions", "git clone", "git push"],
+      "responses": ["Git versionne le code. Base : git init, git add ., git commit -m 'msg', git branch / git switch -c nom, git merge, git push / git pull. Travaille par branches et pull requests, avec des commits petits et explicites."]
+    },
+    {
+      "tag": "clean_code",
+      "description": "Code propre, PEP 8 et refactoring",
+      "patterns": ["code propre", "clean code", "pep8", "pep 8", "refactoring", "bonnes pratiques python", "style de code", "nommer les variables"],
+      "responses": ["PEP 8 : indentation de 4 espaces, snake_case pour fonctions/variables, CamelCase pour classes. Fonctions courtes à but unique, noms explicites, pas de duplication (DRY). Refactorise en gardant les tests au vert ; black et ruff automatisent le style."]
+    },
+    {
+      "tag": "requirements",
+      "description": "Besoins fonctionnels et non fonctionnels",
+      "patterns": ["cahier des charges", "besoins fonctionnels", "besoins non fonctionnels", "user story", "specification des besoins", "exigences"],
+      "responses": ["Besoins fonctionnels : ce que le système fait (ex. « se connecter »). Non fonctionnels : comment il le fait (performance, sécurité, ergonomie). User story : « En tant que <rôle>, je veux <action> afin de <bénéfice> »."]
+    },
+    {
+      "tag": "chatbot_how",
+      "description": "Fonctionnement d'un chatbot",
+      "patterns": ["comment fonctionne un chatbot", "how does a chatbot work", "c'est quoi un chatbot", "nlp", "traitement du langage naturel", "intent classification"],
+      "responses": ["Un chatbot reçoit un texte, le normalise, détecte l'intention de l'utilisateur (règles, similarité TF-IDF ou modèle ML), puis renvoie une réponse. Moi, je compare ta phrase aux exemples de chaque intent par similarité cosinus."]
+    },
+    {
+      "tag": "jokes",
+      "description": "Blague de développeur",
+      "patterns": ["raconte une blague", "blague", "joke", "fais moi rire", "tell me a joke"],
+      "responses": [
+        "Pourquoi les développeurs confondent Halloween et Noël ? Parce que Oct 31 == Dec 25.",
+        "Il y a 10 types de personnes : celles qui comprennent le binaire et les autres."
+      ]
+    }
+  ]
+}
