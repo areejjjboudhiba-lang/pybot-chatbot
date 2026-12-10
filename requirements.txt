@@ -1,3 +1,4 @@
 # Aucune dépendance à l'exécution (bibliothèque standard uniquement).
 # Optionnel pour lancer les tests avec pytest :
 pytest>=8.0
+streamlit
