@@ -30,6 +30,7 @@ chatbot_project/
 │   ├── __main__.py          # python -m chatbot
 │   └── data/intents.json    # base de connaissances (modifiable sans toucher au code)
 └── tests/test_chatbot.py    # tests unitaires
+└──app.py                    #application
 ```
 
 Séparation des responsabilités : le moteur ne fait ni `print` ni `input`, il peut donc être
