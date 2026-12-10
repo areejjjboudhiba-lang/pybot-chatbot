@@ -1,17 +1,36 @@
 # PyBot : chatbot Python & génie logiciel
 
-Chatbot en ligne de commande, écrit en **Python pur** (aucune dépendance).
-Il répond à des questions sur Python et le génie logiciel (POO, tests, UML, Scrum, SOLID, Git...).
+Chatbot capable de répondre à des questions sur Python et le génie logiciel (POO, tests, UML, Scrum, SOLID, Git...).
+Le projet propose une **interface en ligne de commande** et une **interface web Streamlit**, avec un moteur Python sans dépendance externe.
 
-## Lancer
+## Lancer le chatbot
+
+### Installation
 
 ```bash
-python main.py                 # ou : python -m chatbot
-python main.py --threshold 0.3 # seuil de confiance personnalisé
+python -m pip install -r requirements.txt
+```
+
+### Interface console
+
+```bash
+python main.py
+# ou
+python -m chatbot
+
+python main.py --threshold 0.3
 python main.py --intents mon_fichier.json
 ```
 
-Commandes dans le chat : `/topics`, `/help`, `/quit`.
+Commandes disponibles dans le chat : `/topics`, `/help`, `/quit`.
+
+### Interface web Streamlit
+
+```bash
+streamlit run app.py
+```
+
+L’interface web conserve l’historique des messages pendant la session, affiche les sujets disponibles dans une barre latérale et permet de réinitialiser la conversation.
 
 ## Tests
 
@@ -19,34 +38,41 @@ Commandes dans le chat : `/topics`, `/help`, `/quit`.
 python -m unittest discover -s tests -v
 ```
 
+Les tests couvrent la normalisation du texte, la correction orthographique, la détection des intents, les réponses de repli, les commandes CLI et le chargement des données JSON.
+
 ## Architecture
 
-```
-chatbot_project/
-├── main.py                  # point d'entrée
+```text
+pybot-chatbot/
+├── main.py                  # lanceur de l'interface console
+├── app.py                   # interface web Streamlit
+├── requirements.txt         # dépendances (Streamlit et pytest)
 ├── chatbot/
 │   ├── engine.py            # Intent, Prediction, ChatBot (logique métier)
-│   ├── cli.py               # interface console (séparée du moteur)
-│   ├── __main__.py          # python -m chatbot
-│   └── data/intents.json    # base de connaissances (modifiable sans toucher au code)
-└── tests/test_chatbot.py    # tests unitaires
-└──app.py                    #application
+│   ├── cli.py               # interface console
+│   ├── __init__.py          # exports du paquet
+│   ├── __main__.py          # lanceur python -m chatbot
+│   └── data/
+│       └── intents.json     # base de connaissances
+└── tests/
+    └── test_chatbot.py      # tests unitaires
 ```
 
-Séparation des responsabilités : le moteur ne fait ni `print` ni `input`, il peut donc être
-réutilisé avec une autre interface (web, Telegram...). Les connaissances sont dans un JSON.
+La séparation des responsabilités permet au moteur de rester indépendant des interfaces : `ChatBot` ne réalise aucun `print` ni `input` et peut être utilisé depuis la console ou Streamlit. Les connaissances sont stockées dans un fichier JSON modifiable sans toucher au code du moteur.
 
 ## Fonctionnement du moteur
 
-1. **Normalisation** : minuscules, suppression des accents, tokenisation, retrait des mots vides.
-2. **Correction des fautes** : `difflib.get_close_matches` sur le vocabulaire connu.
-3. **Vectorisation TF-IDF** de chaque pattern d'intent.
-4. **Similarité cosinus** entre la question et chaque pattern ; le meilleur score décide.
-5. Si le score est sous le **seuil**, réponse de repli + suggestions des sujets proches.
+1. **Normalisation** : minuscules, suppression des accents, tokenisation et retrait des mots vides.
+2. **Correction des fautes** : `difflib.get_close_matches` compare les mots au vocabulaire connu.
+3. **Indexation TF-IDF** : chaque pattern d’intent est transformé en vecteur pondéré.
+4. **Similarité cosinus** : la question est comparée à chaque pattern.
+5. **Seuil de confiance** : si aucun intent ne dépasse le seuil, une réponse de repli est proposée avec les sujets les plus proches.
+
+Le moteur prend aussi en charge une graine aléatoire pour rendre les réponses reproductibles, ainsi qu’un historique des échanges et une méthode pour réinitialiser la conversation.
 
 ## Ajouter un sujet
 
-Ajouter un objet dans `intents.json` :
+Ajouter un objet dans `chatbot/data/intents.json` :
 
 ```json
 {
@@ -57,11 +83,10 @@ Ajouter un objet dans `intents.json` :
 }
 ```
 
-Plus il y a de patterns variés, meilleure est la détection. Le test
-`DefaultDataTests` valide automatiquement le fichier.
+Plus il y a de patterns variés, meilleure est la détection. Le test `DefaultDataTests` valide automatiquement le fichier.
 
 ## Pistes d'amélioration
 
-- Mémoire de contexte (questions de suivi).
-- Interface web (Flask/FastAPI) ou bot Telegram en réutilisant `ChatBot`.
+- Mémoire de contexte pour les questions de suivi.
+- Déploiement sur une plateforme compatible Streamlit.
 - Remplacer TF-IDF par un modèle de classification (scikit-learn) ou des embeddings.
